@@ -1,0 +1,22 @@
+.env
+venv/
+__pycache__/
+node_modules/
+dist/
+*.db
+uploads/
+
+# Local secrets and generated data
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+node_modules/
+dist/
+backend/uploads/

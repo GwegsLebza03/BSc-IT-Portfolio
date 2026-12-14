@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bumble's 25th Anniversary RSVP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        form {
+            max-width: 600px;
+            margin: auto;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .confetti {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bumble's Family 25th Anniversary Invitation</h1>
+    <form id="rsvpForm">
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" required>
+        
+        <label for="phoneNumber">Phone Number:</label>
+        <input type="tel" id="phoneNumber" required>
+        
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" required>
+        
+        <label for="attendees">Number of Attendees:</label>
+        <input type="number" id="attendees" required>
+        
+        <label for="arrivalTime">Arrival Time:</label>
+        <input type="time" id="arrivalTime" required>
+        
+        <label for="menuPreference">Menu Preference:</label>
+        <select id="menuPreference" required>
+            <option value="vegan">Vegan</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="non-vegetarian">Non-Vegetarian</option>
+        </select>
+        
+        <label for="tableOption">Select Table Option:</label>
+        <select id="tableOption" required>
+            <option value="table1">Table 1</option>
+            <option value="table2">Table 2</option>
+            <option value="table3">Table 3</option>
+            <option value="table4">Table 4</option>
+        </select>
+        
+        <button type="submit">Submit</button>
+    </form>
+    
+    <div id="detailsPage" style="display:none;">
+        <h2>Thank you for your RSVP. Here is your Confirmation Card.</h2>
+        <p id="confirmationDetails"></p>
+        <img src="C:\Users\ramab\OneDrive\Desktop\Phone backup\mem card\DCIM\M4.jpg" width="200px" height="200px" alt="Mr. and Mrs. Bumble">
+        <div class="confetti" id="confetti"></div>
+    </div>
+    
+    <script>
+        document.getElementById('rsvpForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const email = document.getElementById('email').value;
+            const attendees = document.getElementById('attendees').value;
+            const arrivalTime = document.getElementById('arrivalTime').value;
+            const menuPreference = document.getElementById('menuPreference').value;
+            const tableOption = document.getElementById('tableOption').value;
+            
+            localStorage.setItem('fullName', fullName);
+            localStorage.setItem('phoneNumber', phoneNumber);
+            localStorage.setItem('email', email);
+            localStorage.setItem('attendees', attendees);
+            localStorage.setItem('arrivalTime', arrivalTime);
+            localStorage.setItem('menuPreference', menuPreference);
+            localStorage.setItem('tableOption', tableOption);
+            
+            document.getElementById('rsvpForm').style.display = 'none';
+            document.getElementById('detailsPage').style.display = 'block';
+            
+            document.getElementById('confirmationDetails').innerHTML = `
+                <strong>Full Name:</strong> ${fullName}<br>
+                <strong>Phone Number:</strong> ${phoneNumber}<br>
+                <strong>Email:</strong> ${email}<br>
+                <strong>Number of Attendees:</strong> ${attendees}<br>
+                <strong>Arrival Time:</strong> ${arrivalTime}<br>
+                <strong>Menu Preference:</strong> ${menuPreference}<br>
+                <strong>Table Option:</strong> ${tableOption}
+            `;
+            
+            startConfetti();
+        });
+        
+        function startConfetti() {
+            const confetti = document.getElementById('confetti');
+            confetti.innerHTML = '';
+            for (let i = 0; i < 100; i++) {
+                const div = document.createElement('div');
+                div.style.position = 'absolute';
+                div.style.width = '10px';
+                div.style.height = '10px';
+                div.style.backgroundColor = getRandomColor();
+                div.style.top = Math.random() * 100 + '%';
+                div.style.left = Math.random() * 100 + '%';
+                div.style.animation = `fall ${Math.random() * 3 + 2}s linear infinite`;
+                confetti.appendChild(div);
+            }
+        }
+        
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+    </script>
+</body>
+</html>

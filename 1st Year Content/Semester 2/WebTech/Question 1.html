@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exchange Rate Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Exchange Rate Calculator</h1>
+    <label for="amount">Enter amount in ZAR:</label>
+    <input type="number" id="amount" placeholder="Enter amount in ZAR">
+    <button onclick="convert()">Convert</button>
+    <table>
+        <thead>
+            <tr>
+                <th>Currency</th>
+                <th>Conversion Rate</th>
+                <th>Converted Amount</th>
+            </tr>
+        </thead>
+        <tbody id="currencyTable">
+            <tr>
+                <td>USD</td>
+                <td>18.24</td>
+                <td id="usd"></td>
+            </tr>
+            <tr>
+                <td>EUR</td>
+                <td>19.89</td>
+                <td id="eur"></td>
+            </tr>
+            <tr>
+                <td>GBP</td>
+                <td>23.60</td>
+                <td id="gbp"></td>
+            </tr>
+            <tr>
+                <td>JPY</td>
+                <td>0.12</td>
+                <td id="jpy"></td>
+            </tr>
+            <tr>
+                <td>AUD</td>
+                <td>12.22</td>
+                <td id="aud"></td>
+            </tr>
+            <tr>
+                <td>CAD</td>
+                <td>13.31</td>
+                <td id="cad"></td>
+            </tr>
+            <tr>
+                <td>CHF</td>
+                <td>20.56</td>
+                <td id="chf"></td>
+            </tr>
+            <tr>
+                <td>CNY</td>
+                <td>2.51</td>
+                <td id="cny"></td>
+            </tr>
+            <tr>
+                <td>INR</td>
+                <td>0.22</td>
+                <td id="inr"></td>
+            </tr>
+            <tr>
+                <td>BRL</td>
+                <td>3.37</td>
+                <td id="brl"></td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        function convert() {
+            const amount = document.getElementById('amount').value;
+            const rates = {
+                usd: 18.24,
+                eur: 19.89,
+                gbp: 23.60,
+                jpy: 0.12,
+                aud: 12.22,
+                cad: 13.31,
+                chf: 20.56,
+                cny: 2.51,
+                inr: 0.22,
+                brl: 3.37
+            };
+            for (const currency in rates) {
+                document.getElementById(currency).innerText = (amount / rates[currency]).toFixed(2);
+            }
+        }
+    </script>
+</body>
+</html>

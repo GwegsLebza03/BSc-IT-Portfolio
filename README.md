@@ -38,8 +38,4 @@ The script copies the coursework from the source folders previously specified fo
 
 ResHub is the full-stack accommodation project in `ResHub/`. See `ResHub/README.md` for setup and deployment information. For Vercel, use `ResHub/frontend` as the project root. For Render, use `ResHub/render.yaml` as the Blueprint configuration file.
 
-## Notes
 
-- Review all files before publishing. Remove passwords, API keys, `.env` files, database dumps containing personal data, and private credentials.
-- Keep assignment names and original files intact unless you have a reason to rename them.
-- Add a short README to substantial projects explaining the goal, technologies, features, and your contribution.
